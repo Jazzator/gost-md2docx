@@ -1,0 +1,44 @@
+{
+  "name": "gost-md2docx",
+  "displayName": "GOST Markdown to DOCX",
+  "publisher": "Alexey Smelov",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gostMd2Docx.convert",
+        "title": "GOST: Convert Markdown to DOCX"
+      }
+    ],
+    "configuration": {
+      "title": "GOST MD2DOCX",
+      "properties": {
+        "gostMd2Docx.pandocPath": {
+          "type": "string",
+          "default": "pandoc",
+          "description": "Путь к исполняемому файлу Pandoc (включая имя файла). Пусто/по умолчанию — поиск в PATH."
+        },
+        "gostMd2Docx.referenceDoc": {
+          "type": "string",
+          "default": "",
+          "description": "Путь к шаблону стилей .docx (включая имя файла). Пусто — встроенный шаблон расширения."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  }
+}
