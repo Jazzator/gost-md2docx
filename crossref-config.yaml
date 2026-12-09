@@ -1,0 +1,8 @@
+figureTitle: "Рисунок"
+figPrefix: "рис."
+tableTitle: "Таблица"
+tblPrefix: "табл."
+titleDelim: "."
+numberSections: true
+sectionsDepth: 3
+secHeaderDelim: "."

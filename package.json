@@ -23,6 +23,11 @@
           "default": "pandoc",
           "description": "Путь к исполняемому файлу Pandoc (включая имя файла). Пусто/по умолчанию — поиск в PATH."
         },
+        "gostMd2Docx.crossrefPath": {
+          "type": "string",
+          "default": "pandoc-crossref",
+          "description": "Путь к исполняемому файлу pandoc-crossref (если не в PATH, укажите полный путь)."
+        },
         "gostMd2Docx.referenceDoc": {
           "type": "string",
           "default": "",
@@ -36,13 +41,14 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./"
   },
-  "devDependencies": {
+ 
+  "dependencies": {
+    "adm-zip": "^0.6.1"
+  },
+   "devDependencies": {
     "@types/adm-zip": "^0.5.8",
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.80.0",
     "typescript": "^5.4.0"
-  },
-  "dependencies": {
-    "adm-zip": "^0.6.1"
   }
 }

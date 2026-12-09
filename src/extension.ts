@@ -28,11 +28,18 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
+        // Читаем путь к pandoc-crossref из настроек VS Code
+        // Если пользователь не менял настройки, по умолчанию будет 'pandoc-crossref'
+        const crossrefPath = config.get<string>('crossrefPath', 'pandoc-crossref');
+        const crossrefConfigPath = path.join(context.extensionPath, 'crossref-config.yaml');
+
         const args = [
             mdPath,
             '-o', docxPath,
             '--reference-doc', refDoc,
-            '--from', 'markdown'
+            '--from', 'markdown',
+            '--filter', crossrefPath,               // <-- Теперь используется переменная из настроек
+            '--metadata-file', crossrefConfigPath
         ];
 
         vscode.window.withProgress({
