@@ -32,14 +32,30 @@ export function activate(context: vscode.ExtensionContext) {
         // Если пользователь не менял настройки, по умолчанию будет 'pandoc-crossref'
         const crossrefPath = config.get<string>('crossrefPath', 'pandoc-crossref');
         const crossrefConfigPath = path.join(context.extensionPath, 'crossref-config.yaml');
+        
+        // Получаем файл для настройки ширин таблиц 'table-widths.lua'
+        const tableFilterPath = path.join(context.extensionPath, 'filters', 'table-widths.lua');
 
+        // Получаем файл для настройки ширины картинок по умолчанию 'table-widths.lua'
+        const imageFilterPath = path.join(context.extensionPath, 'filters', 'image-settings.lua');
+
+        // Получаем файл для настройки отступа параграфа, следующего за таблицей 'table-spacing.lua'
+        const tableSpacingFilterPath = path.join(context.extensionPath, 'filters', 'table-spacing.lua');
+
+        // Получаем директорию, в которой находится текущий .md файл
+        const mdDir = path.dirname(mdPath);
+        
         const args = [
             mdPath,
             '-o', docxPath,
             '--reference-doc', refDoc,
             '--from', 'markdown',
             '--filter', crossrefPath,               // <-- Теперь используется переменная из настроек
-            '--metadata-file', crossrefConfigPath
+            '--lua-filter', tableFilterPath,
+            '--lua-filter', imageFilterPath,
+            '--lua-filter', tableSpacingFilterPath,
+            '--metadata-file', crossrefConfigPath,
+            '--resource-path', mdDir
         ];
 
         vscode.window.withProgress({

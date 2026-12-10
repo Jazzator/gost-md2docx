@@ -3,6 +3,6 @@ figPrefix: "рис."
 tableTitle: "Таблица"
 tblPrefix: "табл."
 titleDelim: "."
-numberSections: true
+numberSections: false
 sectionsDepth: 3
 secHeaderDelim: "."
